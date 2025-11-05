@@ -177,6 +177,9 @@ return [
     'attributes' => [
         'title' => 'タイトル',
         'content' => '内容',
+        'name' => 'メニュー',
+        'memo' => 'メモ',
+        'price' => '価格',
     ],
 
 ];
