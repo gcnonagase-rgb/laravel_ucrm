@@ -16,10 +16,9 @@ class ItemController extends Controller
      */
     public function index()
     {
-        $items = item::select('id', 'name', 'price', 'is_selling')->get();
-
+       
         return Inertia::render('Items/Index', [
-            'items' => $items        
+            'items' => item::select('id', 'name', 'price', 'is_selling')->get(),      
         ]);
     }
 

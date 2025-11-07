@@ -29,30 +29,32 @@ defineProps({
                                 <div class="flex pl-4 my-4 lg:w-2/3 w-full mx-auto">
                                 <Link as="button" :href="route('items.create')" class="flex ml-auto text-white bg-indigo-500 border-0 py-2 px-6 focus:outline-none hover:bg-indigo-600 rounded"> 商品登録</Link>
                                 </div>
-                            <table class="table-auto w-full text-left whitespace-no-wrap">
-                                <thead>
-                                <tr>
-                                    <th class="px-4 py-3 title-font tracking-wider font-medium text-gray-900 text-sm bg-gray-100 rounded-tl rounded-bl">Id</th>
-                                    <th class="px-4 py-3 title-font tracking-wider font-medium text-gray-900 text-sm bg-gray-100">メニュー</th>
-                                    <th class="px-4 py-3 title-font tracking-wider font-medium text-gray-900 text-sm bg-gray-100">価格</th>
-                                    <th class="px-4 py-3 title-font tracking-wider font-medium text-gray-900 text-sm bg-gray-100">ステータス</th>
-                                    <th class="w-10 title-font tracking-wider font-medium text-gray-900 text-sm bg-gray-100 rounded-tr rounded-br"></th>
-                                </tr>
-                                </thead>
-                                <tbody>
-                                <tr v-for="item in items" :key="item.id">
-                                    <Link class="text-blue-400" :href="route('items.show', { item: item.id })">
-                                        {{ item.id }}
-                                    </Link>
-                                    <td class="border-b-2 boreder-gray-200 px-4 py-3">{{ item.name }}</td>
-                                    <td class="border-b-2 boreder-gray-200 px-4 py-3">{{ item.price }}</td>
-                                    <td class="border-b-2 boreder-gray-200 px-4 py-3 text-lg text-gray-900">
-                                        <span v-if="item.is_selling ===1">販売中</span>
-                                        <span v-if="item.is_selling ===0">停止中</span>
-                                    </td>
-                                </tr>
-                                </tbody>
-                            </table>
+                                <table class="table-auto w-full text-left whitespace-no-wrap">
+                                    <thead>
+                                    <tr>
+                                        <th class="px-4 py-3 title-font tracking-wider font-medium text-gray-900 text-sm bg-gray-100 rounded-tl rounded-bl">Id</th>
+                                        <th class="px-4 py-3 title-font tracking-wider font-medium text-gray-900 text-sm bg-gray-100">メニュー</th>
+                                        <th class="px-4 py-3 title-font tracking-wider font-medium text-gray-900 text-sm bg-gray-100">価格</th>
+                                        <th class="px-4 py-3 title-font tracking-wider font-medium text-gray-900 text-sm bg-gray-100">ステータス</th>
+                                        <th class="w-10 title-font tracking-wider font-medium text-gray-900 text-sm bg-gray-100 rounded-tr rounded-br"></th>
+                                    </tr>
+                                    </thead>
+                                    <tbody>
+                                    <tr v-for="item in items" :key="item.id">
+                                        <td class="border-b-2 border-gray-200 px-4 py-3">
+                                            <Link class="text-blue-400" :href="route('items.show', { item: item.id })">
+                                                {{ item.id }}
+                                            </Link>
+                                        </td>
+                                        <td class="border-b-2 border-gray-200 px-4 py-3">{{ item.name }}</td>
+                                        <td class="border-b-2 border-gray-200 px-4 py-3">{{ item.price }}</td>
+                                        <td class="border-b-2 border-gray-200 px-4 py-3 text-lg text-gray-900">
+                                            <span v-if="item.is_selling ===1">販売中</span>
+                                            <span v-if="item.is_selling ===0">停止中</span>
+                                        </td>
+                                    </tr>
+                                    </tbody>
+                                </table>
                             </div>
                             
                         </div>
