@@ -6,10 +6,7 @@ import DropdownLink from '@/Components/DropdownLink.vue';
 import NavLink from '@/Components/NavLink.vue';
 import ResponsiveNavLink from '@/Components/ResponsiveNavLink.vue';
 import { Link } from '@inertiajs/inertia-vue3';
-import FlashMessage from '@/Components/FlashMessage.vue';
-import { usePage } from '@inertiajs/inertia-vue3';
 
-const { props } = usePage();
 const showingNavigationDropdown = ref(false);
 </script>
 
@@ -47,6 +44,9 @@ const showingNavigationDropdown = ref(false);
                                 </NavLink>
                                 <NavLink :href="route('customers.index')" :active="route().current('customers.index')">
                                     顧客管理
+                                </NavLink>
+                                <NavLink :href="route('analysis')" :active="route().current('analysis')">
+                                    データ分析
                                 </NavLink>
                             </div>
                         </div>
@@ -143,6 +143,9 @@ const showingNavigationDropdown = ref(false);
                         <ResponsiveNavLink :href="route('customers.index')" :active="route().current('customers.index')">
                             顧客管理
                         </ResponsiveNavLink>
+                        <ResponsiveNavLink :href="route('analysis')" :active="route().current('analysis')">
+                            データ分析
+                        </ResponsiveNavLink>
                     </div>
 
                     <!-- Responsive Settings Options -->
@@ -173,7 +176,6 @@ const showingNavigationDropdown = ref(false);
 
             <!-- Page Content -->
             <main>
-                <FlashMessage :message="props.flash.message" />
                 <slot />
             </main>
         </div>

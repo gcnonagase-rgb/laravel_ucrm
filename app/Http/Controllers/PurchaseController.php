@@ -159,29 +159,25 @@ class PurchaseController extends Controller
 
         try{
         
-        // dd($request, $purchase);
-        $purchase->status = $request->status;
-        $purchase->save();
+            // dd($request, $purchase);
+            $purchase->status = $request->status;
+            $purchase->save();
 
-        $items = [];
+            $items = [];
 
-        foreach($request->items as $item){
-            $items = $items + [
-                $item['id']=>[
-                    'quantity' => $item['quantity']
-                ]
-                ];
-        }
+            foreach($request->items as $item){
+                $items = $items + [
+                    $item['id']=>[
+                        'quantity' => $item['quantity']
+                    ]
+                    ];
+            }
 
-        // dd($items);
-        $purchase->items()->sync($items);
+            // dd($items);
+            $purchase->items()->sync($items);
 
-        DB::commit();
-        return to_route('dashboard')
-        ->with([
-            'message' => '更新しました。',
-            'status' => 'success',
-        ]);
+            DB::commit();
+            return to_route('dashboard');
         }catch(\Exception $e){
             DB::rollback();
         }
