@@ -8,6 +8,7 @@ use \App\Models\Customer;
 use App\Models\Purchase;
 use App\Models\Item;
 
+
 class DatabaseSeeder extends Seeder
 {
     /**
@@ -20,12 +21,13 @@ class DatabaseSeeder extends Seeder
         $this->call([
             UserSeeder::class,
             ItemSeeder::class,
+            RankSeeder::class,
         ]);
     
     Customer::factory(1000)->create();
 
     $items = Item::all();
-    Purchase::factory(30000)->create()
+    Purchase::factory(1000)->create()
     ->each(function(Purchase $purchase) use ($items) {
         $purchase->items()->attach(
         $items->random(rand(1,3))->pluck('id')->toArray(),

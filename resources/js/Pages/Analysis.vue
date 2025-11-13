@@ -16,28 +16,32 @@ const data = reactive({})
 const form = reactive({ 
     startDate: null, 
     endDate: null, 
-    type: 'perDay'
+    type: 'perDay',
+    rfmPrms: [14, 28, 60, 90, 7, 5, 3, 2, 300000, 200000, 100000, 30000], 
 });
 
 const getData = async () => {
 try{
- await axios.get('/api/analysis/', {
- params: {
- startDate: form.startDate,
- endDate: form.endDate,
- type: form.type
- }
- })
- .then( res => {
- // data.value = res.data
- data.data = res.data.data
- data.labels = res.data.labels
- data.totals = res.data.totals
- data.type = res.data.type
- console.log(res.data)
- })
+    await axios.get('/api/analysis/', {
+    params: {
+        startDate: form.startDate,
+        endDate: form.endDate,
+        type: form.type,
+        rfmPrms: form.rfmPrms
+    }
+    })
+    .then( res => {
+        // data.value = res.data
+        console.log("API成功", res.data)
+        data.data = res.data.data
+        if (res.data.labels) {data.labels = res.data.labels}
+        if (res.data.eachCount) {data.eachCount = res.data.eachCount}
+        data.totals = res.data.totals
+        data.type = res.data.type
+        console.log(res.data)
+    })
  } catch (e){
- console.log(e.message)
+    console.log(e.message)
  } }
 
 </script>
@@ -60,14 +64,62 @@ try{
                             <input type="radio" v-model="form.type" value="perMonth" ><span>月別</span>
                             <input type="radio" v-model="form.type" value="perYear" ><span>年別</span>
                             <input type="radio" v-model="form.type" value="decile" ><span>デシル分析</span>
+                            <input type="radio" v-model="form.type" value="rfm" ><span>RFM分析</span>
                             <br>
                             From: <input type="date" name ="startDate" v-model="form.startDate">
                             To: <input type="date" name ="endtDate" v-model="form.endDate"><br>
+                            <div v-if="form.type === 'rfm'" class="mt-8">
+                                <!-- // 配列の順番がRの5 -> 4 -> 3 -> 2 次が Fの5 -> 4 -> 3 -> 2 の順になるので注意 -->
+                                <table class="mx-auto">
+                                <thead>
+                                <tr>
+                                <th>ランク</th>
+                                <th>R (○日以内)</th>
+                                <th>F (○回以上)</th>
+                                <th>M (○円以上)</th>
+                                </tr>
+                                </thead>
+                                <tbody>
+                                <tr>
+                                <td>5</td>
+                                <td><input type="number" v-model="form.rfmPrms[0]"></td>
+                                <td><input type="number" v-model="form.rfmPrms[4]"></td>
+                                <td><input type="number" v-model="form.rfmPrms[8]"></td>
+                                </tr>
+                                <tr>
+                                <td>4</td>
+                                <td><input type="number" v-model="form.rfmPrms[1]"></td>
+                                <td><input type="number" v-model="form.rfmPrms[5]"></td>
+                                <td><input type="number" v-model="form.rfmPrms[9]"></td>
+                                </tr>
+                                <tr>
+                                <td>3</td>
+                                <td><input type="number" v-model="form.rfmPrms[2]"></td>
+                                <td><input type="number" v-model="form.rfmPrms[6]"></td>
+                                <td><input type="number" v-model="form.rfmPrms[10]"></td>
+                                </tr>
+                                <tr>
+                                <td>2</td>
+                                <td><input type="number" v-model="form.rfmPrms[3]"></td>
+                                <td><input type="number" v-model="form.rfmPrms[7]"></td>
+                                <td><input type="number" v-model="form.rfmPrms[11]"></td>
+                                </tr>
+                                </tbody>
+                                </table>
+                            </div>
                             <button class="mt-4 flex mx-auto text-white bg-indigo-500 border-0 py-2 px-8 focus:outline-none hover:bg-indigo-600 rounded text-lg">分析する</button>
                         </form>
                         <div v-show="data.data">
+                            <div v-if="data.type != 'rfm'">
                             <Chart :data="data" />
+                            </div>
+                            <div v-if="data.totals > 0">
                             <ResultTable :data="data" />
+                            </div>
+                            <div v-else>
+                            分析対象のデータが見つかりませんでした。
+                            </div>
+                            
                         </div>
                         
                     </div>
